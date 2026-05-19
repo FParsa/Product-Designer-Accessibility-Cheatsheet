@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accessibility Reference — CPACC and Beyond</title>
+
+<!-- Galano Grotesque alternative via Adobe-style fallback; Jakarta Sans from Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Plus Jakarta Sans for everything — single typeface, varied weights */
+
+:root {
+  /* Surfaces — subtle warm neutrals (just a hint, not ochre) */
+  --bg-base:      #F3F2F0;   /* outer canvas, barely-warm off-white */
+  --bg-card:      #FFFFFF;   /* primary cards */
+  --bg-card-2:    #F8F7F4;   /* inset / secondary surface */
+  --bg-deep:      #1A1B1E;   /* deep near-black with faint cool tint */
+
+  /* Ink — near-neutral with a whisper of warmth */
+  --ink-1:        #1A1B1E;   /* near-black for headings */
+  --ink-2:        #393A3D;   /* primary body */
+  --ink-3:        #74757A;   /* secondary body */
+  --ink-4:        #ADAFB4;   /* tertiary / labels */
+  --ink-5:        #E5E4E0;   /* hairlines */
+
+  /* Accents — calmer, less chroma blue */
+  --accent:       #3F5A99;   /* desaturated denim/dusk blue */
+  --accent-2:     #5872A8;   /* hover/secondary state */
+  --accent-soft:  #EAEDF4;   /* tinted background */
+  --accent-deep:  #2D4377;   /* darker for hover on dark surfaces */
+  --pass:         #2E8F5C;   /* muted forest green */
+  --pass-soft:    #E6F0EA;
+  --fail:         #B84548;   /* muted red */
+  --fail-soft:    #F4E3E3;
+  --warn:         #B88838;   /* muted amber */
+  --warn-soft:    #F4ECDC;
+
+  /* Typography — Jakarta Sans throughout */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  /* Rhythm — unified to 12px */
+  --radius-s: 12px;
+  --radius-m: 12px;
+  --radius-l: 12px;
+  --radius-xl: 12px;
+
+  --shadow-flat: 0 1px 0 rgba(26, 27, 30, 0.04);
+  --shadow-card: 0 1px 2px rgba(26, 27, 30, 0.04), 0 8px 24px rgba(26, 27, 30, 0.04);
+  --shadow-deep: 0 1px 2px rgba(26, 27, 30, 0.06), 0 18px 48px rgba(26, 27, 30, 0.08);
+
+  --pad-page: clamp(24px, 6vw, 120px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* ============================================================
+   LAYOUT WRAPPER — big horizontal padding, like the reference
+   ============================================================ */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-page);
+}
+
+/* ============================================================
+   NAV BAR — floating card like the reference image
+   ============================================================ */
+.nav {
+  margin-top: 24px;
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+.nav-left { display: flex; align-items: center; gap: 40px; }
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-1);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.nav-brand-mark {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: grid; place-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.nav-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.nav-brand-text small { font-size: 11px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--ink-1); }
+.nav-link.is-active { color: var(--accent); font-weight: 600; }
+.nav-right { display: flex; align-items: center; gap: 18px; color: var(--ink-3); font-size: 14px; }
+.nav-version {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  margin-top: 64px;
+  margin-bottom: 80px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-eyebrow .dot {
+  display: inline-block; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+  margin-right: 10px; vertical-align: middle;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.5vw, 76px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink-1);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--ink-3);
+  max-width: 38ch;
+  margin-bottom: 8px;
+}
+.hero-meta {
+  display: flex; gap: 32px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-5);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.hero-meta strong { display: block; color: var(--ink-1); font-weight: 600; margin-bottom: 4px; font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* ============================================================
+   SECTION SCAFFOLDING
+   ============================================================ */
+.section { margin: 96px 0; scroll-margin-top: 120px; }
+.section-head { margin-bottom: 40px; max-width: 760px; }
+.section-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-1);
+  margin-bottom: 16px;
+}
+.section-lead {
+  font-size: 17px;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+
+/* ============================================================
+   WCAG OVERVIEW BLOCK
+   ============================================================ */
+.wcag-overview {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.wcag-overview h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 14px;
+}
+.wcag-overview p { font-size: 15px; color: var(--ink-3); margin-bottom: 16px; max-width: 50ch; }
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.principle {
+  background: var(--bg-card-2);
+  border-radius: var(--radius-m);
+  padding: 18px 20px;
+}
+.principle-key {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.principle h4 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-1); margin-bottom: 4px; letter-spacing: -0.01em; }
+.principle p { font-size: 13px; color: var(--ink-3); margin: 0; }
+
+.versions {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.version-row {
+  background: var(--bg-card-2);
+  border-radius: var(--radius-m);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.version-row::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  opacity: .35;
+}
+.version-row.latest::before { opacity: 1; }
+.version-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--ink-1); letter-spacing: -0.01em; }
+.version-year { font-size: 12px; color: var(--ink-3); font-weight: 500; margin-top: 2px; }
+.version-desc { font-size: 13px; color: var(--ink-3); max-width: 32ch; text-align: right; }
+
+/* ============================================================
+   APCA BLOCK
+   ============================================================ */
+.apca-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.apca-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+}
+.apca-card.dark {
+  background: var(--bg-deep);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.apca-card.dark::after {
+  content: "";
+  position: absolute;
+  right: -120px; bottom: -120px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(31,73,255,0.45), transparent 70%);
+  pointer-events: none;
+}
+.apca-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.apca-card.dark h3 { color: white; }
+.apca-card.light h3 { color: var(--ink-1); }
+.apca-card p { font-size: 14px; line-height: 1.6; }
+.apca-card.dark p { color: #9A9B9E; }
+.apca-card.light p { color: var(--ink-3); }
+.apca-formula {
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  color: #D8D9DC;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  margin-bottom: 0;
+}
+.apca-light-formula {
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  background: var(--bg-card-2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.lc-scale {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+.lc-step {
+  background: var(--bg-card-2);
+  border-radius: 10px;
+  padding: 14px 14px 16px;
+}
+.lc-step-num { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--ink-1); letter-spacing: -0.02em; }
+.lc-step-label { font-size: 11px; color: var(--ink-3); margin-top: 2px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.lc-step-desc { font-size: 12px; color: var(--ink-3); margin-top: 8px; line-height: 1.45; }
+
+/* ============================================================
+   REGIONAL CARDS
+   ============================================================ */
+.regions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.region-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.region-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-deep);
+}
+.region-flag {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+.region-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.region-card .region-country { font-size: 12px; color: var(--ink-3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+.region-card .region-body { font-size: 13px; color: var(--ink-3); line-height: 1.55; margin-bottom: 18px; }
+.region-key { font-size: 12px; color: var(--ink-4); border-top: 1px solid var(--ink-5); padding-top: 14px; }
+.region-key strong { color: var(--ink-2); font-weight: 600; }
+
+/* ============================================================
+   CENTERPIECE — COMPARISON
+   ============================================================ */
+.comparison {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 56px;
+  box-shadow: var(--shadow-card);
+}
+.comparison-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 36px; gap: 32px;
+}
+.comparison-head h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-1);
+  line-height: 1.1;
+  max-width: 22ch;
+}
+.comparison-head .legend {
+  display: flex; gap: 20px; font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.std-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.std-card {
+  border-radius: var(--radius-l);
+  padding: 28px 26px;
+  background: var(--bg-card-2);
+  display: flex; flex-direction: column;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+.std-card.featured {
+  background: var(--bg-deep);
+  color: white;
+}
+.std-card.featured::after {
+  content: "";
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(31,73,255,0.5), transparent 70%);
+  pointer-events: none;
+}
+.std-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.std-card.featured .std-tag { background: rgba(255,255,255,0.12); color: white; }
+.std-card h4 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+.std-card.featured h4 { color: white; }
+.std-card .std-year {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-bottom: 18px;
+}
+.std-card.featured .std-year { color: #8B8C8F; }
+.std-meta-row {
+  display: flex; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-5);
+  font-size: 12px;
+}
+.std-card.featured .std-meta-row { border-bottom-color: rgba(255,255,255,0.1); }
+.std-meta-row:last-of-type { border-bottom: none; }
+.std-meta-label { color: var(--ink-3); }
+.std-card.featured .std-meta-label { color: #8B8C8F; }
+.std-meta-val { color: var(--ink-1); font-weight: 600; font-family: var(--font-display); letter-spacing: -0.01em; }
+.std-card.featured .std-meta-val { color: white; }
+
+.std-prosconcs { margin-top: auto; padding-top: 20px; }
+.std-pc-row { display: flex; gap: 8px; font-size: 11.5px; margin-top: 8px; line-height: 1.45; }
+.std-pc-row .icon {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.std-pc-row.pro .icon { background: var(--pass-soft); color: var(--pass); }
+.std-pc-row.con .icon { background: var(--fail-soft); color: var(--fail); }
+.std-card.featured .std-pc-row { color: #B6B7BA; }
+.std-card.featured .std-pc-row.pro .icon { background: rgba(31,179,107,0.2); color: #5AE39A; }
+.std-card.featured .std-pc-row.con .icon { background: rgba(229,72,77,0.2); color: #FF8589; }
+
+/* ============================================================
+   SWATCH TABLE
+   ============================================================ */
+.swatch-section { margin-top: 48px; }
+.swatch-section h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 8px;
+}
+.swatch-section .swatch-sub { font-size: 13px; color: var(--ink-3); margin-bottom: 24px; max-width: 60ch; }
+
+.swatch-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card-2);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+.swatch-table thead th {
+  font-family: var(--font-display);
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--ink-5);
+  background: var(--bg-card);
+}
+.swatch-table tbody td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink-5);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.swatch-table tbody tr:last-child td { border-bottom: none; }
+.swatch-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  min-width: 140px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.swatch-meta { font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace; font-size: 11px; color: var(--ink-3); }
+.verdict {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.verdict.pass { background: var(--pass-soft); color: var(--pass); }
+.verdict.fail { background: var(--fail-soft); color: var(--fail); }
+.verdict.warn { background: var(--warn-soft); color: #B07A1F; }
+
+/* ============================================================
+   INTERACTIVE PICKER
+   ============================================================ */
+.picker {
+  margin-top: 48px;
+  background: var(--bg-card-2);
+  border-radius: var(--radius-l);
+  padding: 40px;
+}
+.picker-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; gap: 24px; flex-wrap: wrap; }
+.picker-head h4 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 4px;
+}
+.picker-head p { font-size: 13px; color: var(--ink-3); max-width: 50ch; }
+.picker-controls {
+  display: flex; gap: 16px; align-items: center;
+  background: var(--bg-card);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+}
+.picker-control { display: flex; align-items: center; gap: 10px; }
+.picker-control label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.color-input {
+  width: 36px; height: 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  overflow: hidden;
+}
+.color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-input::-webkit-color-swatch { border: 2px solid var(--bg-card); border-radius: 6px; }
+.hex-input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-card-2);
+  border: 1px solid var(--ink-5);
+  border-radius: 6px;
+  padding: 6px 10px;
+  width: 90px;
+  color: var(--ink-1);
+  text-transform: uppercase;
+}
+.hex-input:focus { outline: none; border-color: var(--accent); }
+
+.picker-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.picker-preview {
+  border-radius: var(--radius-m);
+  padding: 32px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  transition: background-color .3s, color .3s;
+}
+.preview-sample-l {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.preview-sample-m {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.preview-sample-xl {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+.preview-pseudo-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1.5px solid currentColor;
+  width: fit-content;
+}
+
+.picker-results {
+  background: var(--bg-card);
+  border-radius: var(--radius-m);
+  padding: 24px;
+}
+.result-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-5);
+  align-items: center;
+  gap: 12px;
+}
+.result-row:last-child { border-bottom: none; }
+.result-row:first-child { padding-top: 0; }
+.result-label { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--ink-1); letter-spacing: -0.01em; }
+.result-label small { display: block; font-family: var(--font-body); font-size: 11px; color: var(--ink-3); font-weight: 500; margin-top: 2px; letter-spacing: 0; }
+.result-value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-1); font-weight: 600; }
+
+/* ============================================================
+   REAL UI EXAMPLES
+   ============================================================ */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.example-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.example-head { display: flex; align-items: flex-start; gap: 16px; }
+.example-meta { flex: 1; }
+.example-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.example-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  margin-bottom: 6px;
+}
+.example-card .example-meta p { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+.example-stage {
+  background: var(--bg-card-2);
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Metrics card UI */
+.ui-metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: 0 1px 0 rgba(26,27,30,0.04), 0 4px 12px rgba(26,27,30,0.04);
+}
+.ui-mc-row { display: flex; justify-content: space-between; align-items: center; }
+.ui-mc-label { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.ui-mc-pill {
+  background: var(--pass-soft);
+  color: var(--pass);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.ui-mc-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-1);
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+.ui-mc-foot { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.ui-mc-spark { width: 100%; height: 36px; margin-top: 12px; display: block; }
+
+/* Settings UI */
+.ui-settings {
+  background: white;
+  border-radius: 12px;
+  padding: 4px 16px;
+  width: 100%;
+  box-shadow: 0 1px 0 rgba(26,27,30,0.04), 0 4px 12px rgba(26,27,30,0.04);
+}
+.ui-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-5);
+  gap: 16px;
+}
+.ui-setting-row:last-child { border-bottom: none; }
+.ui-setting-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: -0.01em;
+}
+.ui-setting-desc { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.ui-toggle {
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  background: var(--ink-5);
+  border-radius: 999px;
+  position: relative;
+  transition: background .2s;
+}
+.ui-toggle.on { background: var(--accent); }
+.ui-toggle-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: transform .2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+.ui-toggle.on .ui-toggle-knob { transform: translateX(14px); }
+
+/* Form UI */
+.ui-form {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: 0 1px 0 rgba(26,27,30,0.04), 0 4px 12px rgba(26,27,30,0.04);
+}
+.ui-form-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ui-form-input {
+  background: white;
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-4);
+}
+.ui-form-help { font-size: 11px; color: var(--ink-3); margin-top: 8px; }
+.ui-form-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: -0.005em;
+}
+.ui-form-foot { font-size: 10.5px; color: var(--ink-3); margin-top: 10px; text-align: center; }
+.ui-form-link { color: var(--accent); font-weight: 500; }
+
+/* Verdicts strip */
+.example-verdicts { display: flex; flex-direction: column; gap: 6px; }
+.ev-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--ink-5);
+  font-size: 11.5px;
+}
+.ev-row:last-child { border-bottom: none; }
+.ev-swatch {
+  font-size: 10px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev-label {
+  color: var(--ink-2);
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ev-label .ev-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.ev-row .verdict {
+  font-size: 9.5px;
+  padding: 4px 8px;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   TABBED DEEP-DIVE — shared chrome
+   ============================================================ */
+.deep-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 8px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.deep-tab {
+  flex: 1 1 auto;
+  min-width: 130px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-2);
+  transition: background .15s ease, color .15s ease;
+}
+.deep-tab:hover { background: var(--bg-card-2); }
+.deep-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.deep-tab.is-active {
+  background: var(--accent);
+  color: white;
+}
+.deep-tab-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  opacity: 0.9;
+}
+.deep-tab.is-active .deep-tab-num { color: rgba(255,255,255,0.75); }
+.deep-tab-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.deep-panel { display: none; }
+.deep-panel.is-active { display: block; }
+
+.panel-head {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 32px 36px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+.panel-head h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.panel-head p {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  max-width: 70ch;
+}
+
+/* ============================================================
+   NEEDS panel
+   ============================================================ */
+.needs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.need-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+.need-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid; place-items: center;
+  margin-bottom: 18px;
+}
+.need-card h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 6px;
+}
+.need-pop {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.need-solutions {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--ink-5);
+  padding-top: 12px;
+}
+.need-solutions li {
+  font-size: 13px;
+  color: var(--ink-2);
+  padding: 8px 0;
+  line-height: 1.5;
+  border-bottom: 1px dashed var(--ink-5);
+}
+.need-solutions li:last-child { border-bottom: none; }
+.need-solutions strong { color: var(--ink-1); font-weight: 700; }
+.need-solutions code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-card-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   VISION SIMS panel — INTERACTIVE
+   ============================================================ */
+.vsim {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+.vsim-stage {
+  background: linear-gradient(135deg, #EAEDF4 0%, #F8F7F4 100%);
+  border-radius: 12px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.vsim-frame {
+  filter: none;
+  transition: filter 0.25s ease;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.vsim-stage-label {
+  position: absolute;
+  bottom: 16px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  background: rgba(255,255,255,0.92);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vsim-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 22px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 1px 2px rgba(26,27,30,0.06), 0 6px 24px rgba(26,27,30,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vsim-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vsim-tag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.vsim-time { font-size: 11px; color: var(--ink-4); }
+.vsim-card-rows {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #ECEAE5;
+  border-bottom: 1px solid #ECEAE5;
+}
+.vsim-row {
+  display: flex; align-items: center; gap: 12px;
+}
+.vsim-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.vsim-row-label {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.vsim-chip {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.vsim-chip-pass { background: #D7EBE0; color: #1F6E45; }
+.vsim-chip-warn { background: #F4E3BC; color: #8B6620; }
+.vsim-chip-fail { background: #F3D6D6; color: #8B3539; }
+.vsim-card-foot {
+  display: flex; align-items: center; gap: 14px;
+}
+.vsim-btn {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  background: var(--accent);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: default;
+}
+.vsim-link {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.vsim-picker {
+  background: var(--bg-card-2);
+  border-radius: 12px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.vsim-picker h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  margin-bottom: 2px;
+}
+.vsim-picker-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+.vsim-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vsim-opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+  font-family: var(--font-display);
+}
+.vsim-opt:hover { background: white; }
+.vsim-opt.is-active {
+  background: var(--accent);
+  color: white;
+}
+.vsim-opt-name { font-size: 12.5px; font-weight: 600; color: var(--ink-1); }
+.vsim-opt.is-active .vsim-opt-name { color: white; }
+.vsim-opt-pop { font-size: 10.5px; color: var(--ink-3); font-weight: 500; }
+.vsim-opt.is-active .vsim-opt-pop { color: rgba(255,255,255,0.75); }
+.vsim-opt:hover.is-active .vsim-opt-name { color: white; }
+
+.vsim-desc {
+  margin-top: 16px;
+  background: var(--bg-deep);
+  color: #D8D9DC;
+  border-radius: 12px;
+  padding: 18px 24px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   ARIA panel — three columns (meta · code · live)
+   ============================================================ */
+.aria-stack { display: flex; flex-direction: column; gap: 16px; }
+.aria-row {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.aria-row-meta {
+  border-right: 1px solid var(--ink-5);
+  padding-right: 24px;
+}
+.aria-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.aria-row-meta h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.aria-row-meta > p {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.aria-row-meta code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-card-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink-1);
+}
+.aria-enables {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--bg-card-2);
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.45;
+  border-left: 3px solid var(--accent);
+}
+
+.aria-row-pair {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+.aria-code {
+  border-radius: 10px;
+  padding: 12px 14px;
+  position: relative;
+}
+.aria-code.bad { background: var(--fail-soft); }
+.aria-code.good { background: var(--pass-soft); }
+.aria-code-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.aria-code.bad .aria-code-label { color: var(--fail); }
+.aria-code.good .aria-code-label { color: var(--pass); }
+.aria-code pre {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-1);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.aria-row-demo {
+  background: var(--bg-card-2);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.aria-demo-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.aria-demo-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* Live demo components */
+.demo-button {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: var(--accent);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.demo-button:hover { background: var(--accent-deep); }
+.demo-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.demo-icon-btn {
+  width: 36px; height: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid; place-items: center;
+  color: var(--ink-1);
+  transition: background .15s ease, border-color .15s ease;
+}
+.demo-icon-btn:hover { background: var(--bg-card-2); border-color: var(--ink-4); }
+.demo-icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.demo-disclosure-trigger {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-1);
+  background: var(--bg-card);
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-disclosure-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.demo-caret { transition: transform .2s ease; flex-shrink: 0; }
+.demo-disclosure-trigger[aria-expanded="true"] .demo-caret { transform: rotate(90deg); }
+.demo-disclosure-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  max-width: 100%;
+}
+.demo-disclosure-panel[hidden] { display: none; }
+
+.demo-toast-btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-1);
+  background: var(--bg-card);
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.demo-toast-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.demo-toast {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pass);
+  background: var(--pass-soft);
+  padding: 8px 14px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  min-height: 18px;
+}
+.demo-toast.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.demo-form-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-1);
+}
+.demo-form-input {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-1);
+  background: white;
+  border: 1px solid var(--ink-5);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 240px;
+}
+.demo-form-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+.demo-form-input::placeholder { color: var(--ink-4); }
+.demo-form-help { font-size: 11.5px; color: var(--ink-3); }
+
+.demo-landmarks {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "h h"
+    "n n"
+    "m a"
+    "f f";
+  gap: 4px;
+  width: 100%;
+  max-width: 240px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.demo-lm {
+  background: var(--bg-card);
+  border: 1px solid var(--ink-5);
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.demo-lm-header { grid-area: h; }
+.demo-lm-nav    { grid-area: n; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.demo-lm-main   { grid-area: m; min-height: 60px; display: grid; place-items: center; }
+.demo-lm-aside  { grid-area: a; min-height: 60px; display: grid; place-items: center; background: var(--bg-card-2); }
+.demo-lm-footer { grid-area: f; }
+
+/* ============================================================
+   KEYBOARD panel
+   ============================================================ */
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.kb-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.kb-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  margin-bottom: 10px;
+}
+.kb-card > p {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.kb-card code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-card-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink-1);
+}
+.kb-rule {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--bg-card-2);
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+  border-left: 3px solid var(--accent);
+}
+
+/* ============================================================
+   VOICE panel
+   ============================================================ */
+.voice-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.voice-col {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 36px;
+  box-shadow: var(--shadow-card);
+}
+.voice-col h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  margin-bottom: 10px;
+}
+.voice-col > p {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.voice-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  counter-reset: vl;
+}
+.voice-list li {
+  font-size: 13px;
+  color: var(--ink-2);
+  padding: 14px 0 14px 36px;
+  border-bottom: 1px dashed var(--ink-5);
+  line-height: 1.55;
+  position: relative;
+  counter-increment: vl;
+}
+.voice-list li:last-child { border-bottom: none; }
+.voice-list li::before {
+  content: counter(vl);
+  position: absolute;
+  left: 0; top: 14px;
+  width: 24px; height: 24px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700;
+}
+.voice-list strong { color: var(--ink-1); font-weight: 700; }
+.voice-list code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-card-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   MOTION panel
+   ============================================================ */
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.motion-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.motion-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  margin-bottom: 8px;
+}
+.motion-card h4 code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-card-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--ink-1);
+  font-weight: 500;
+}
+.motion-card > p {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.motion-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-deep);
+  color: #D8D9DC;
+  padding: 14px 16px;
+  border-radius: 8px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* ============================================================
+   HUMAN FACTORS panel
+   ============================================================ */
+.hf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.hf-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.hf-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+  display: block;
+}
+.hf-card h4 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+  margin-bottom: 8px;
+}
+.hf-card p {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+
+/* ============================================================
+   CHEATSHEET
+   ============================================================ */
+.cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cheat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  box-shadow: var(--shadow-flat);
+  border: 1px solid var(--ink-5);
+}
+.cheat-card h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.cheat-card ul { list-style: none; }
+.cheat-card li {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--ink-5);
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.cheat-card li:last-child { border-bottom: none; }
+.cheat-card li strong { color: var(--ink-1); font-family: var(--font-display); font-weight: 700; }
+.cheat-card li span { color: var(--ink-3); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 40px 48px;
+  margin: 96px 0 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-left h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink-1); letter-spacing: -0.02em; margin-bottom: 4px; }
+.footer-left p { font-size: 13px; color: var(--ink-3); }
+.footer-links { display: flex; gap: 24px; font-size: 13px; }
+.footer-links a { color: var(--ink-3); text-decoration: none; font-weight: 500; transition: color .2s; }
+.footer-links a:hover { color: var(--accent); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .wcag-overview { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
+  .apca-block { grid-template-columns: 1fr; }
+  .regions-grid { grid-template-columns: repeat(2, 1fr); }
+  .std-cards { grid-template-columns: repeat(2, 1fr); }
+  .examples-grid { grid-template-columns: 1fr; }
+  .needs-grid { grid-template-columns: repeat(2, 1fr); }
+  .vision-grid { grid-template-columns: repeat(2, 1fr); }
+  .aria-grid { grid-template-columns: 1fr; }
+  .kb-grid { grid-template-columns: repeat(2, 1fr); }
+  .voice-block { grid-template-columns: 1fr; }
+  .motion-grid { grid-template-columns: repeat(2, 1fr); }
+  .hf-grid { grid-template-columns: repeat(2, 1fr); }
+  .cheat-grid { grid-template-columns: 1fr; }
+  .picker-body { grid-template-columns: 1fr; }
+  .comparison { padding: 32px; }
+  .comparison-head { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .regions-grid { grid-template-columns: 1fr; }
+  .std-cards { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
+  .lc-scale { grid-template-columns: repeat(2, 1fr); }
+  .needs-grid { grid-template-columns: 1fr; }
+  .vision-grid { grid-template-columns: 1fr; }
+  .kb-grid { grid-template-columns: 1fr; }
+  .motion-grid { grid-template-columns: 1fr; }
+  .hf-grid { grid-template-columns: 1fr; }
+  .aria-codepair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-left">
+      <div class="nav-brand">
+        <div class="nav-brand-mark">A11</div>
+        <div class="nav-brand-text">
+          Accessibility<small>Reference v1.0</small>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#wcag">WCAG</a>
+        <a class="nav-link" href="#apca">APCA</a>
+        <a class="nav-link" href="#regions">Regional</a>
+        <a class="nav-link" href="#compare">Compare</a>
+        <a class="nav-link" href="#examples">UI examples</a>
+        <a class="nav-link" href="#deep">Deep dive</a>
+        <a class="nav-link" href="#cheatsheet">Cheat sheet</a>
+      </div>
+    </div>
+    <div class="nav-right"></div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span>IAAP CPACC · Foundations &amp; Beyond</div>
+      <h1>Numbers and visuals,<br />the way <em>accessibility</em><br />actually reads them.</h1>
+    </div>
+    <div>
+      <p class="hero-sub">A reference for product design leads. WCAG, APCA, and the four regional regimes that govern digital products — distilled to the thresholds, formulas, and surface tests you check in review.</p>
+      <div class="hero-meta">
+        <div><strong>5 standards</strong>cross-compared</div>
+        <div><strong>4 regions</strong>CA · AU · UK · EU</div>
+        <div><strong>1 picker</strong>live verdicts</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ WCAG SECTION ============ -->
+  <section class="section" id="wcag">
+    <div class="section-head">
+      <span class="section-num">01 · The foundation</span>
+      <h2>WCAG — Web Content Accessibility Guidelines</h2>
+      <p class="section-lead">The W3C's set of testable success criteria. Every regional law below either references WCAG directly or borrows its structure. Knowing the version and conformance level is the first conversation in any review.</p>
+    </div>
+
+    <div class="wcag-overview">
+      <div>
+        <h3>Four principles. Three levels. Four versions.</h3>
+        <p>WCAG groups all success criteria under the POUR principles. Each criterion is tagged A (must), AA (should — the legal default), or AAA (enhanced). The version determines which criteria exist; the level determines which apply.</p>
+        <div class="principles">
+          <div class="principle"><span class="principle-key">P</span><h4>Perceivable</h4><p>Information presented in ways users can sense — contrast, alt text, captions.</p></div>
+          <div class="principle"><span class="principle-key">O</span><h4>Operable</h4><p>Interface works via keyboard, with adequate time and motion control.</p></div>
+          <div class="principle"><span class="principle-key">U</span><h4>Understandable</h4><p>Content is readable, predictable, and helps users avoid errors.</p></div>
+          <div class="principle"><span class="principle-key">R</span><h4>Robust</h4><p>Code is parseable by current and future assistive tech.</p></div>
+        </div>
+      </div>
+
+      <div class="versions">
+        <div class="version-row">
+          <div>
+            <div class="version-name">WCAG 1.0</div>
+            <div class="version-year">1999 · superseded</div>
+          </div>
+          <div class="version-desc">Original. Tech-specific checkpoints. Historical reference only.</div>
+        </div>
+        <div class="version-row">
+          <div>
+            <div class="version-name">WCAG 2.0</div>
+            <div class="version-year">2008 · still cited in many laws</div>
+          </div>
+          <div class="version-desc">Introduced POUR. Tech-agnostic. The minimum bar in most procurement.</div>
+        </div>
+        <div class="version-row">
+          <div>
+            <div class="version-name">WCAG 2.1</div>
+            <div class="version-year">2018 · current operational baseline</div>
+          </div>
+          <div class="version-desc">Added mobile, low vision, and cognitive criteria. The de facto target.</div>
+        </div>
+        <div class="version-row latest">
+          <div>
+            <div class="version-name">WCAG 2.2</div>
+            <div class="version-year">2023 · latest stable</div>
+          </div>
+          <div class="version-desc">Nine new criteria covering focus appearance, dragging, target size, auth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APCA SECTION ============ -->
+  <section class="section" id="apca">
+    <div class="section-head">
+      <span class="section-num">02 · The modern alternative</span>
+      <h2>APCA — Accessible Perceptual Contrast Algorithm</h2>
+      <p class="section-lead">A perceptually uniform contrast model designed to replace WCAG 2.x's outdated ratio math. Candidate for WCAG 3. Already in use at high-end design systems where the 4.5:1 rule fails — particularly for dark mode, mid-tones, and large display type.</p>
+    </div>
+
+    <div class="apca-block">
+      <div class="apca-card dark">
+        <h3>Why WCAG 2.x contrast math breaks</h3>
+        <p>WCAG 2.x uses a simple luminance ratio derived from 1980s CRT models. It treats a black-on-mid-gray pair the same as white-on-mid-gray — but the human eye does not. APCA models perception, accounting for spatial frequency and polarity.</p>
+        <pre class="apca-formula">Lc = 1.14 × (Y_bg^0.56 − Y_text^0.57) × 1.14
+// dark text on light bg
+
+Lc = 1.14 × (Y_bg^0.65 − Y_text^0.62) × 1.14
+// light text on dark bg
+
+// Result is signed "Lightness contrast"
+// on a perceptual scale, roughly −108 to +106</pre>
+      </div>
+      <div class="apca-card light">
+        <h3>The Lc scale — what the numbers mean</h3>
+        <p>APCA outputs a signed Lightness Contrast value (Lc). Sign indicates polarity; magnitude indicates perceived contrast. The "Bronze / Silver" thresholds are font-size-aware: you do not get one number that fits all use cases.</p>
+        <div class="lc-scale">
+          <div class="lc-step">
+            <div class="lc-step-num">Lc 90</div>
+            <div class="lc-step-label">Body min</div>
+            <div class="lc-step-desc">Sustained reading of small body text. Target for paragraphs.</div>
+          </div>
+          <div class="lc-step">
+            <div class="lc-step-num">Lc 75</div>
+            <div class="lc-step-label">Content</div>
+            <div class="lc-step-desc">Larger body text, columns, content blocks at 14–18px.</div>
+          </div>
+          <div class="lc-step">
+            <div class="lc-step-num">Lc 60</div>
+            <div class="lc-step-label">Headlines</div>
+            <div class="lc-step-desc">Large headlines, prominent display type, 24px and up.</div>
+          </div>
+          <div class="lc-step">
+            <div class="lc-step-num">Lc 45</div>
+            <div class="lc-step-label">Non-text min</div>
+            <div class="lc-step-desc">Minimum for fluent reading of any text. Below this is decorative.</div>
+          </div>
+        </div>
+        <div class="apca-light-formula" style="margin-top: 24px;">
+Lc 60 ≈ comparable to WCAG 4.5:1 in some cases — but not all.
+APCA <strong>does not map cleanly</strong> to WCAG ratios.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGIONAL ============ -->
+  <section class="section" id="regions">
+    <div class="section-head">
+      <span class="section-num">03 · Regional regimes</span>
+      <h2>The four regional standards your product is governed by</h2>
+      <p class="section-lead">Outside the US, four regimes set the legal floor for digital accessibility. All converge on WCAG 2.x AA as the de-facto target — but enforcement, scope, and timelines differ. Know which apply to your release.</p>
+    </div>
+
+    <div class="regions-grid">
+      <article class="region-card">
+        <div class="region-flag">CA</div>
+        <div class="region-country">Canada</div>
+        <h3>Accessible Canada Act &amp; AODA</h3>
+        <p class="region-body">Federal ACA (2019) covers federally regulated entities; Ontario's AODA covers private sector at 50+ employees. Both reference WCAG 2.0 AA at minimum; ACA Standard on ICT moves toward 2.1.</p>
+        <div class="region-key"><strong>Target:</strong> WCAG 2.0 AA · moving to 2.1 AA</div>
+      </article>
+
+      <article class="region-card">
+        <div class="region-flag">AU</div>
+        <div class="region-country">Australia</div>
+        <h3>Disability Discrimination Act</h3>
+        <p class="region-body">The DDA (1992) is broad anti-discrimination law; digital accessibility is interpreted through the AHRC's WCAG-aligned guidance. Government uses the Digital Service Standard which mandates WCAG 2.1 AA.</p>
+        <div class="region-key"><strong>Target:</strong> WCAG 2.1 AA for gov · 2.0 AA min</div>
+      </article>
+
+      <article class="region-card">
+        <div class="region-flag">UK</div>
+        <div class="region-country">United Kingdom</div>
+        <h3>Equality Act &amp; PSBAR 2018</h3>
+        <p class="region-body">The Equality Act 2010 obliges reasonable adjustments. The Public Sector Bodies (Websites and Mobile Apps) Accessibility Regulations 2018 require WCAG 2.2 AA for public sector and publish an accessibility statement.</p>
+        <div class="region-key"><strong>Target:</strong> WCAG 2.2 AA (public) · 2.1 AA (private)</div>
+      </article>
+
+      <article class="region-card">
+        <div class="region-flag">EU</div>
+        <div class="region-country">European Union</div>
+        <h3>EAA &amp; EN 301 549</h3>
+        <p class="region-body">The European Accessibility Act applies from June 2025 to most consumer digital products and services. EN 301 549 is the harmonised standard — chapter 9 maps directly to WCAG 2.1 AA. Non-compliance carries fines.</p>
+        <div class="region-key"><strong>Target:</strong> WCAG 2.1 AA (EN 301 549 v3.2.1)</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CENTERPIECE COMPARISON ============ -->
+  <section class="section" id="compare">
+    <div class="section-head">
+      <span class="section-num">04 · Side by side</span>
+      <h2>Five standards on the same screen</h2>
+      <p class="section-lead">The thresholds, the math, and the pros and cons — for the moments in review when you need to know whether a swatch passes under WCAG 2.0 AA, 2.1 AA, 2.2 AAA, or APCA at body size.</p>
+    </div>
+
+    <div class="comparison">
+      <div class="comparison-head">
+        <h3>Compare the five standards lead designers cite most.</h3>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background: var(--pass);"></span>Pass</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--warn);"></span>Borderline</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--fail);"></span>Fail</div>
+        </div>
+      </div>
+
+      <!-- Standards cards -->
+      <div class="std-cards">
+
+        <div class="std-card">
+          <span class="std-tag">Standard A</span>
+          <h4>WCAG 2.0 AA</h4>
+          <div class="std-year">2008 · the legal floor</div>
+
+          <div class="std-meta-row"><span class="std-meta-label">Normal text</span><span class="std-meta-val">4.5 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Large text (≥18pt or 14pt bold)</span><span class="std-meta-val">3 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">UI &amp; graphics</span><span class="std-meta-val">— not specified</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Math model</span><span class="std-meta-val">Luminance ratio</span></div>
+
+          <div class="std-prosconcs">
+            <div class="std-pc-row pro"><span class="icon">+</span><span>Universally cited; safest legal target.</span></div>
+            <div class="std-pc-row con"><span class="icon">−</span><span>No UI contrast rule; punishes dark mode unfairly.</span></div>
+          </div>
+        </div>
+
+        <div class="std-card">
+          <span class="std-tag">Standard B</span>
+          <h4>WCAG 2.1 AA</h4>
+          <div class="std-year">2018 · today's default</div>
+
+          <div class="std-meta-row"><span class="std-meta-label">Normal text</span><span class="std-meta-val">4.5 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Large text</span><span class="std-meta-val">3 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">UI &amp; graphics</span><span class="std-meta-val">3 : 1 (new)</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Math model</span><span class="std-meta-val">Luminance ratio</span></div>
+
+          <div class="std-prosconcs">
+            <div class="std-pc-row pro"><span class="icon">+</span><span>Adds the missing 3:1 rule for icons, borders, focus rings.</span></div>
+            <div class="std-pc-row con"><span class="icon">−</span><span>Same broken perceptual model as 2.0.</span></div>
+          </div>
+        </div>
+
+        <div class="std-card featured">
+          <span class="std-tag">Standard C</span>
+          <h4>WCAG 2.2 AAA</h4>
+          <div class="std-year">2023 · enhanced level</div>
+
+          <div class="std-meta-row"><span class="std-meta-label">Normal text</span><span class="std-meta-val">7 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Large text</span><span class="std-meta-val">4.5 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">UI &amp; graphics</span><span class="std-meta-val">3 : 1</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Math model</span><span class="std-meta-val">Luminance ratio</span></div>
+
+          <div class="std-prosconcs">
+            <div class="std-pc-row pro"><span class="icon">+</span><span>Stricter; recommended for low-vision-first products.</span></div>
+            <div class="std-pc-row con"><span class="icon">−</span><span>Often impractical for full brand palettes.</span></div>
+          </div>
+        </div>
+
+        <div class="std-card">
+          <span class="std-tag">Standard D</span>
+          <h4>APCA (WCAG 3 draft)</h4>
+          <div class="std-year">2022 → ongoing</div>
+
+          <div class="std-meta-row"><span class="std-meta-label">Body text (≤18px)</span><span class="std-meta-val">Lc 90</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Content (14–24px)</span><span class="std-meta-val">Lc 75</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Headlines (24px+)</span><span class="std-meta-val">Lc 60</span></div>
+          <div class="std-meta-row"><span class="std-meta-label">Math model</span><span class="std-meta-val">Perceptual</span></div>
+
+          <div class="std-prosconcs">
+            <div class="std-pc-row pro"><span class="icon">+</span><span>Models perception; fair to dark mode and large type.</span></div>
+            <div class="std-pc-row con"><span class="icon">−</span><span>Not yet a legal standard. Use alongside, not instead of WCAG.</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SWATCH TABLE -->
+      <div class="swatch-section">
+        <h4>Real swatches, four verdicts</h4>
+        <p class="swatch-sub">The same color pair, tested against each standard. Notice where APCA and WCAG disagree — and where they don't.</p>
+
+        <table class="swatch-table">
+          <thead>
+            <tr>
+              <th>Sample (text on surface)</th>
+              <th>Colors</th>
+              <th>WCAG ratio</th>
+              <th>APCA Lc</th>
+              <th>2.0/2.1 AA</th>
+              <th>2.2 AAA</th>
+              <th>APCA body</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="swatch-sample" style="background:#FFFFFF;color:#0B1320;">The quick brown fox</span></td>
+              <td><span class="swatch-meta">#0B1320 on #FFFFFF</span></td>
+              <td><span class="swatch-meta">18.4 : 1</span></td>
+              <td><span class="swatch-meta">Lc 105</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#FFFFFF;color:#6B7587;">The quick brown fox</span></td>
+              <td><span class="swatch-meta">#6B7587 on #FFFFFF</span></td>
+              <td><span class="swatch-meta">4.6 : 1</span></td>
+              <td><span class="swatch-meta">Lc 64</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict fail">Fail body</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#FFFFFF;color:#A5ADBC;">The quick brown fox</span></td>
+              <td><span class="swatch-meta">#A5ADBC on #FFFFFF</span></td>
+              <td><span class="swatch-meta">2.4 : 1</span></td>
+              <td><span class="swatch-meta">Lc 38</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#3F5A99;color:#FFFFFF;">Send offer</span></td>
+              <td><span class="swatch-meta">#FFFFFF on #3F5A99</span></td>
+              <td><span class="swatch-meta">6.8 : 1</span></td>
+              <td><span class="swatch-meta">Lc 76</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict warn">Content ok</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#1A1B1E;color:#FFFFFF;">Certified Public Accountant</span></td>
+              <td><span class="swatch-meta">#FFFFFF on #1A1B1E</span></td>
+              <td><span class="swatch-meta">17.4 : 1</span></td>
+              <td><span class="swatch-meta">Lc 104</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#1A1B1E;color:#9A9B9E;">Subtle label text</span></td>
+              <td><span class="swatch-meta">#9A9B9E on #1A1B1E</span></td>
+              <td><span class="swatch-meta">6.4 : 1</span></td>
+              <td><span class="swatch-meta">Lc 65</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict warn">Content only</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#F8F7F4;color:#3F5A99;">Configure cookies</span></td>
+              <td><span class="swatch-meta">#3F5A99 on #F8F7F4</span></td>
+              <td><span class="swatch-meta">7.6 : 1</span></td>
+              <td><span class="swatch-meta">Lc 75</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict pass">Pass</span></td>
+              <td><span class="verdict warn">Content ok</span></td>
+            </tr>
+            <tr>
+              <td><span class="swatch-sample" style="background:#2E8F5C;color:#FFFFFF;">+ Potential earning</span></td>
+              <td><span class="swatch-meta">#FFFFFF on #2E8F5C</span></td>
+              <td><span class="swatch-meta">3.7 : 1</span></td>
+              <td><span class="swatch-meta">Lc 64</span></td>
+              <td><span class="verdict fail">Fail body</span></td>
+              <td><span class="verdict fail">Fail</span></td>
+              <td><span class="verdict warn">Headline only</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE PICKER -->
+      <div class="picker">
+        <div class="picker-head">
+          <div>
+            <h4>Try it. Pick a pair.</h4>
+            <p>Drop in any text and surface color. The picker recomputes WCAG ratio and APCA Lc, then issues a verdict per standard.</p>
+          </div>
+          <div class="picker-controls">
+            <div class="picker-control">
+              <label>Text</label>
+              <input type="color" class="color-input" id="textColor" value="#1A1B1E" aria-label="Text color" />
+              <input type="text" class="hex-input" id="textHex" value="#1A1B1E" aria-label="Text hex" />
+            </div>
+            <div class="picker-control">
+              <label>Surface</label>
+              <input type="color" class="color-input" id="bgColor" value="#F8F7F4" aria-label="Background color" />
+              <input type="text" class="hex-input" id="bgHex" value="#F8F7F4" aria-label="Background hex" />
+            </div>
+          </div>
+        </div>
+
+        <div class="picker-body">
+          <div class="picker-preview" id="preview" style="background:#F8F7F4; color:#1A1B1E;">
+            <div>
+              <div class="preview-sample-xl">Aa Headline</div>
+              <div class="preview-sample-m">Sample paragraph text at 16 pixels — how a typical body of content reads against this surface.</div>
+              <div class="preview-sample-l">Smaller secondary text — captions, labels, metadata at 13px sit here.</div>
+            </div>
+            <div class="preview-pseudo-button">Pseudo button</div>
+          </div>
+
+          <div class="picker-results" id="results">
+            <div class="result-row">
+              <div class="result-label">WCAG contrast ratio<small>Math: relative luminance ratio</small></div>
+              <div class="result-value" id="ratio">—</div>
+              <div id="ratioVerdict"></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">WCAG 2.1 AA body<small>≥ 4.5 : 1 for normal text</small></div>
+              <div class="result-value">4.5 : 1</div>
+              <div id="aa21"></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">WCAG 2.2 AAA body<small>≥ 7 : 1 for normal text</small></div>
+              <div class="result-value">7 : 1</div>
+              <div id="aaa22"></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">APCA Lightness<small>Perceptual scale, signed</small></div>
+              <div class="result-value" id="apcaLc">—</div>
+              <div id="apcaVerdict"></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">APCA body min<small>|Lc| ≥ 90 for body text</small></div>
+              <div class="result-value">Lc 90</div>
+              <div id="apcaBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ REAL UI EXAMPLES ============ -->
+  <section class="section" id="examples">
+    <div class="section-head">
+      <span class="section-num">05 · Real interfaces</span>
+      <h2>The same numbers, on real UI.</h2>
+      <p class="section-lead">Contrast is easier to argue about when it's attached to interface, not swatches. Below are three patterns lifted from common production design systems — a metrics card, a settings row, and a form — annotated with the WCAG ratios and APCA Lc values of every text-on-surface pair.</p>
+    </div>
+
+    <div class="examples-grid">
+
+      <!-- EXAMPLE 1 — METRICS CARD (Stripe / Linear / Vercel style) -->
+      <article class="example-card">
+        <header class="example-head">
+          <div class="example-meta">
+            <span class="example-tag">Pattern A</span>
+            <h3>Metrics card</h3>
+            <p>A pattern seen across analytics dashboards (Stripe, Linear, Vercel). Heavy reliance on muted secondary labels.</p>
+          </div>
+        </header>
+
+        <div class="example-stage">
+          <!-- Real-looking metrics card built in HTML -->
+          <div class="ui-metric-card">
+            <div class="ui-mc-row">
+              <span class="ui-mc-label">Monthly recurring revenue</span>
+              <span class="ui-mc-pill">+12.4%</span>
+            </div>
+            <div class="ui-mc-value">$84,231</div>
+            <div class="ui-mc-foot">vs $74,910 last month</div>
+            <svg class="ui-mc-spark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 30 L20 28 L40 25 L60 22 L80 24 L100 18 L120 15 L140 12 L160 10 L180 8 L200 5"
+                    fill="none" stroke="#3F5A99" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="example-verdicts">
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#1A1B1E;">Title</span>
+            <span class="ev-label">Heading on card<span class="ev-stat">18.4 : 1 · Lc 105</span></span>
+            <span class="verdict pass">All pass</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#74757A;">Label</span>
+            <span class="ev-label">Muted label on card<span class="ev-stat">4.7 : 1 · Lc 66</span></span>
+            <span class="verdict warn">AA only</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#E6F0EA;color:#2E8F5C;">+12%</span>
+            <span class="ev-label">Pill on tinted surface<span class="ev-stat">2.5 : 1 · Lc 47</span></span>
+            <span class="verdict fail">Fails AA</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXAMPLE 2 — SETTINGS ROW (GitHub / Notion / iOS style) -->
+      <article class="example-card">
+        <header class="example-head">
+          <div class="example-meta">
+            <span class="example-tag">Pattern B</span>
+            <h3>Settings row</h3>
+            <p>A pattern from GitHub, Notion, and iOS settings. Toggles and dividers test the often-overlooked UI contrast rule.</p>
+          </div>
+        </header>
+
+        <div class="example-stage">
+          <div class="ui-settings">
+            <div class="ui-setting-row">
+              <div class="ui-setting-text">
+                <div class="ui-setting-title">Two-factor authentication</div>
+                <div class="ui-setting-desc">Add an extra layer to your sign-in flow.</div>
+              </div>
+              <div class="ui-toggle on"><span class="ui-toggle-knob"></span></div>
+            </div>
+            <div class="ui-setting-row">
+              <div class="ui-setting-text">
+                <div class="ui-setting-title">Email digest</div>
+                <div class="ui-setting-desc">Weekly summary every Monday at 9am.</div>
+              </div>
+              <div class="ui-toggle"><span class="ui-toggle-knob"></span></div>
+            </div>
+            <div class="ui-setting-row">
+              <div class="ui-setting-text">
+                <div class="ui-setting-title">Beta features</div>
+                <div class="ui-setting-desc">Preview unreleased product updates.</div>
+              </div>
+              <div class="ui-toggle"><span class="ui-toggle-knob"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-verdicts">
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#1A1B1E;">Title</span>
+            <span class="ev-label">Setting title<span class="ev-stat">18.4 : 1 · Lc 105</span></span>
+            <span class="verdict pass">All pass</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#74757A;">Description</span>
+            <span class="ev-label">Description text<span class="ev-stat">4.7 : 1 · Lc 66</span></span>
+            <span class="verdict warn">AA only</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#E5E4E0;color:#1A1B1E;">Divider</span>
+            <span class="ev-label">Row divider vs card<span class="ev-stat">1.4 : 1 · Lc 12</span></span>
+            <span class="verdict fail">UI fails 3:1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXAMPLE 3 — FORM / CTA (Stripe Checkout / Vercel style) -->
+      <article class="example-card">
+        <header class="example-head">
+          <div class="example-meta">
+            <span class="example-tag">Pattern C</span>
+            <h3>Form with primary action</h3>
+            <p>A pattern from Stripe Checkout, Vercel, and Linear sign-up. Tests button text, placeholders, and helper copy together.</p>
+          </div>
+        </header>
+
+        <div class="example-stage">
+          <div class="ui-form">
+            <label class="ui-form-label">Work email</label>
+            <div class="ui-form-input">name@company.com</div>
+            <p class="ui-form-help">We'll send a magic link — no password required.</p>
+            <button class="ui-form-btn" type="button">Continue with email →</button>
+            <p class="ui-form-foot">By continuing you agree to our <span class="ui-form-link">Terms</span>.</p>
+          </div>
+        </div>
+
+        <div class="example-verdicts">
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#3F5A99;color:#FFFFFF;">Continue</span>
+            <span class="ev-label">White on accent blue<span class="ev-stat">5.6 : 1 · Lc 80</span></span>
+            <span class="verdict warn">AA · APCA content</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#ADAFB4;">placeholder</span>
+            <span class="ev-label">Placeholder text<span class="ev-stat">2.4 : 1 · Lc 38</span></span>
+            <span class="verdict fail">Fails all</span>
+          </div>
+          <div class="ev-row">
+            <span class="ev-swatch" style="background:#FFFFFF;color:#3F5A99;">Terms</span>
+            <span class="ev-label">Inline link<span class="ev-stat">6.2 : 1 · Lc 78</span></span>
+            <span class="verdict warn">AA · not AAA</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== TABBED DEEP-DIVE ===== -->
+  <section class="section" id="deep">
+    <div class="section-head">
+      <span class="section-num">06 · Beyond color</span>
+      <h2>The rest of accessibility — every other lever you have.</h2>
+      <p class="section-lead">Color contrast is one chapter. The full surface area covers the people you're designing for, the code that gives meaning to interactive tech, keyboard and voice access, motion, and cognition. Tabbed below for sideways navigation.</p>
+    </div>
+
+    <div class="deep-tabs" role="tablist" aria-label="Accessibility deep dive">
+      <button class="deep-tab is-active" role="tab" aria-selected="true" aria-controls="tab-needs"    data-tab="needs"><span class="deep-tab-num">01</span><span class="deep-tab-label">Needs</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-vision"   data-tab="vision"><span class="deep-tab-num">02</span><span class="deep-tab-label">Vision sims</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-aria"     data-tab="aria"><span class="deep-tab-num">03</span><span class="deep-tab-label">ARIA &amp; code</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-keyboard" data-tab="keyboard"><span class="deep-tab-num">04</span><span class="deep-tab-label">Keyboard</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-voice"    data-tab="voice"><span class="deep-tab-num">05</span><span class="deep-tab-label">Voice &amp; VUI</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-motion"   data-tab="motion"><span class="deep-tab-num">06</span><span class="deep-tab-label">Motion</span></button>
+      <button class="deep-tab"           role="tab" aria-selected="false" aria-controls="tab-human"    data-tab="human"><span class="deep-tab-num">07</span><span class="deep-tab-label">Cognition</span></button>
+    </div>
+
+    <!-- ===== PANEL: NEEDS ===== -->
+    <div class="deep-panel is-active" role="tabpanel" id="tab-needs">
+      <header class="panel-head">
+        <h3>Who you're designing for</h3>
+        <p>Accessibility is not one population. The same product is used by people with permanent disabilities, temporary impairments, and situational limitations.</p>
+      </header>
+
+      <div class="needs-grid">
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg>
+          </div>
+          <h3>Vision</h3>
+          <p class="need-pop">~285M globally · low vision, blindness, color vision differences, light sensitivity.</p>
+          <ul class="need-solutions">
+            <li><strong>Sufficient contrast</strong> at every text-on-surface pair.</li>
+            <li><strong>Never color alone</strong> — pair with icons, text, or position.</li>
+            <li><strong>Alt text</strong> for meaningful images; empty alt for decoration.</li>
+            <li><strong>Zoom to 400%</strong> without horizontal scrolling at 320 css px.</li>
+            <li><strong>Respect system font scale</strong> — use rem/em, not fixed px for body.</li>
+          </ul>
+        </article>
+
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3v4zM3 19a2 2 0 0 0 2 2h1v-6H3v4z"/></svg>
+          </div>
+          <h3>Hearing</h3>
+          <p class="need-pop">~466M with disabling hearing loss · also covers temporary loss, noisy environments.</p>
+          <ul class="need-solutions">
+            <li><strong>Captions</strong> on all video; transcripts for audio-only content.</li>
+            <li><strong>Visual alerts</strong> always pair with audio cues — never audio alone.</li>
+            <li><strong>Sign language</strong> interpretation for AAA video content.</li>
+            <li><strong>Audio descriptions</strong> for video where visuals carry meaning.</li>
+            <li><strong>No autoplay</strong> audio; clear stop/mute controls.</li>
+          </ul>
+        </article>
+
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11.5 11 13l4-4.5"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </div>
+          <h3>Motor</h3>
+          <p class="need-pop">Reduced fine motor control, tremor, one-handed use, switch-only input, voice-only input.</p>
+          <ul class="need-solutions">
+            <li><strong>Target size ≥24×24 px</strong> (2.2 AA) — ideally 44×44 (AAA / iOS).</li>
+            <li><strong>Full keyboard operability</strong> with no traps and visible focus.</li>
+            <li><strong>Avoid drag-only</strong> — always a click/tap equivalent (2.2 SC).</li>
+            <li><strong>No hover-only</strong> reveals; they break for keyboard and touch.</li>
+            <li><strong>Generous spacing</strong> between adjacent interactive targets.</li>
+          </ul>
+        </article>
+
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-2 7 4 4 0 0 0 2 7v1a4 4 0 0 0 4 4 4 4 0 0 0 4-4v-1a4 4 0 0 0 2-7 4 4 0 0 0-2-7V6a4 4 0 0 0-4-4z"/></svg>
+          </div>
+          <h3>Cognitive</h3>
+          <p class="need-pop">ADHD, dyslexia, autism, memory differences, learning disabilities, anxiety. Most common; least visible.</p>
+          <ul class="need-solutions">
+            <li><strong>Plain language</strong> — short sentences, common words, active voice.</li>
+            <li><strong>Consistent patterns</strong> for navigation, location, and feedback.</li>
+            <li><strong>Generous time</strong> — let users extend or disable session timeouts.</li>
+            <li><strong>Forgiving errors</strong> — clear, inline, suggest fixes, never blame.</li>
+            <li><strong>No reading load</strong> in flow — split long forms; show progress.</li>
+          </ul>
+        </article>
+
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Neurological &amp; Vestibular</h3>
+          <p class="need-pop">Seizure disorders (photosensitive epilepsy ~1 in 4000), vestibular conditions, migraine sensitivity.</p>
+          <ul class="need-solutions">
+            <li><strong>No flashing</strong> &gt;3× per second (WCAG 2.3.1 — seizure risk).</li>
+            <li><strong>Respect <code>prefers-reduced-motion</code></strong> — pause parallax, autoplay.</li>
+            <li><strong>No infinite carousels</strong> or auto-advancing content.</li>
+            <li><strong>Avoid high-contrast strobing</strong> — fast stripes/grids can trigger.</li>
+            <li><strong>Smooth, predictable motion</strong> — no sudden scale or position jumps.</li>
+          </ul>
+        </article>
+
+        <article class="need-card">
+          <div class="need-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3>Situational &amp; Temporary</h3>
+          <p class="need-pop">Bright sunlight, broken arm, holding a baby, noisy train, slow connection, second language.</p>
+          <ul class="need-solutions">
+            <li><strong>Outdoor-readable contrast</strong> — direct sun on phone screens.</li>
+            <li><strong>One-thumb reach</strong> on mobile — primary actions in lower half.</li>
+            <li><strong>Works without sound</strong> by default; sound is enhancement.</li>
+            <li><strong>Resilient to bandwidth</strong> — text-first, progressive enhancement.</li>
+            <li><strong>Localised language</strong> with clear, unambiguous terms.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: VISION SIMS (INTERACTIVE) ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-vision">
+      <header class="panel-head">
+        <h3>Through other eyes</h3>
+        <p>One sample card, eight common vision conditions. Hover or click a condition to apply its filter. Built from SVG color matrices approximating each condition's perceptual transform.</p>
+      </header>
+
+      <!-- SVG filter definitions -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <filter id="vs-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-protanomaly"><feColorMatrix type="matrix" values="0.817 0.183 0 0 0  0.333 0.667 0 0 0  0 0.125 0.875 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-deuteranomaly"><feColorMatrix type="matrix" values="0.8 0.2 0 0 0  0.258 0.742 0 0 0  0 0.142 0.858 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-achromatopsia"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+          <filter id="vs-lowvision"><feGaussianBlur stdDeviation="2.4"/><feColorMatrix type="matrix" values="0.5 0.3 0.2 0 0.05  0.3 0.5 0.2 0 0.05  0.3 0.3 0.4 0 0.05  0 0 0 1 0"/></filter>
+          <filter id="vs-cataracts"><feGaussianBlur stdDeviation="1.4"/><feColorMatrix type="matrix" values="0.7 0.2 0.1 0 0.04  0.2 0.7 0.1 0 0.04  0.05 0.15 0.55 0 0.08  0 0 0 1 0"/></filter>
+        </defs>
+      </svg>
+
+      <div class="vsim">
+        <!-- The sample card (filtered) -->
+        <div class="vsim-stage">
+          <div class="vsim-frame" id="vsimFrame">
+            <!-- the actual UI sample -->
+            <div class="vsim-card">
+              <div class="vsim-card-head">
+                <span class="vsim-tag">System status</span>
+                <span class="vsim-time">2 min ago</span>
+              </div>
+              <div class="vsim-card-rows">
+                <div class="vsim-row">
+                  <span class="vsim-dot" style="background:#2E8F5C"></span>
+                  <span class="vsim-row-label">API gateway</span>
+                  <span class="vsim-chip vsim-chip-pass">Operational</span>
+                </div>
+                <div class="vsim-row">
+                  <span class="vsim-dot" style="background:#B88838"></span>
+                  <span class="vsim-row-label">Search index</span>
+                  <span class="vsim-chip vsim-chip-warn">Degraded</span>
+                </div>
+                <div class="vsim-row">
+                  <span class="vsim-dot" style="background:#B84548"></span>
+                  <span class="vsim-row-label">Webhooks</span>
+                  <span class="vsim-chip vsim-chip-fail">Down</span>
+                </div>
+              </div>
+              <div class="vsim-card-foot">
+                <button class="vsim-btn">Continue to dashboard</button>
+                <span class="vsim-link">View details</span>
+              </div>
+            </div>
+          </div>
+          <span class="vsim-stage-label" id="vsimStageLabel">Baseline · typical color vision</span>
+        </div>
+
+        <!-- Condition picker -->
+        <div class="vsim-picker">
+          <h4>Conditions</h4>
+          <p class="vsim-picker-sub">Hover to preview · click to lock.</p>
+          <ul class="vsim-list" role="listbox" aria-label="Vision condition">
+            <li class="vsim-opt is-active"  data-filter=""              data-label="Baseline · typical color vision"
+                data-desc="The reference. Color, brightness, pattern reading as designed.">
+              <span class="vsim-opt-name">Baseline</span><span class="vsim-opt-pop">reference</span></li>
+            <li class="vsim-opt" data-filter="vs-protanopia"     data-label="Protanopia · no red cone"
+                data-desc="Reds darken and shift toward khaki; red error states quietly disappear.">
+              <span class="vsim-opt-name">Protanopia</span><span class="vsim-opt-pop">~1% males</span></li>
+            <li class="vsim-opt" data-filter="vs-protanomaly"    data-label="Protanomaly · reduced red sensitivity"
+                data-desc="Milder form of protanopia. Reds still legible but muted.">
+              <span class="vsim-opt-name">Protanomaly</span><span class="vsim-opt-pop">~1% males</span></li>
+            <li class="vsim-opt" data-filter="vs-deuteranopia"   data-label="Deuteranopia · no green cone"
+                data-desc="Most common color vision difference. Greens and reds merge into yellow-browns.">
+              <span class="vsim-opt-name">Deuteranopia</span><span class="vsim-opt-pop">~6% males</span></li>
+            <li class="vsim-opt" data-filter="vs-deuteranomaly"  data-label="Deuteranomaly · reduced green sensitivity"
+                data-desc="Milder form. Greens lose vividness; subtle status differences vanish.">
+              <span class="vsim-opt-name">Deuteranomaly</span><span class="vsim-opt-pop">~5% males</span></li>
+            <li class="vsim-opt" data-filter="vs-tritanopia"     data-label="Tritanopia · no blue cone"
+                data-desc="Rare. Blues shift toward green, yellows toward pink. Brand colors lose identity.">
+              <span class="vsim-opt-name">Tritanopia</span><span class="vsim-opt-pop">&lt;0.01%</span></li>
+            <li class="vsim-opt" data-filter="vs-achromatopsia"  data-label="Achromatopsia · no color vision"
+                data-desc="Pure luminance. The strongest test: does your UI read structure without hue?">
+              <span class="vsim-opt-name">Achromatopsia</span><span class="vsim-opt-pop">~0.003%</span></li>
+            <li class="vsim-opt" data-filter="vs-lowvision"      data-label="Low vision · reduced acuity"
+                data-desc="Blurred plus reduced contrast sensitivity. Fine type and AA-borderline pairs evaporate.">
+              <span class="vsim-opt-name">Low vision</span><span class="vsim-opt-pop">~250M globally</span></li>
+            <li class="vsim-opt" data-filter="vs-cataracts"      data-label="Cataracts · light scatter &amp; yellowing"
+                data-desc="Soft blur, yellowed cast, reduced contrast. Common in older adults.">
+              <span class="vsim-opt-name">Cataracts</span><span class="vsim-opt-pop">~65M globally</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="vsim-desc" id="vsimDesc">The reference. Color, brightness, pattern reading as designed.</div>
+    </div>
+
+    <!-- ===== PANEL: ARIA (code + live demo) ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-aria">
+      <header class="panel-head">
+        <h3>ARIA, semantics, and the markup that makes assistive tech work</h3>
+        <p>Visual accessibility is half the story. The other half is what gets announced when a screen reader (NVDA, JAWS, VoiceOver, TalkBack) walks your interface. First rule: don't use ARIA when HTML can say it directly.</p>
+      </header>
+
+      <div class="aria-stack">
+
+        <!-- PATTERN 01 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">01</span>
+            <h4>Use real semantic HTML first</h4>
+            <p>A native <code>&lt;button&gt;</code> ships with role, focus, keyboard handling, and disabled state. A styled <code>&lt;div&gt;</code> is silent to a screen reader and unreachable by Tab.</p>
+            <div class="aria-enables">SR announces "Send, button" · Enter and Space activate · keyboard-focusable.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;div class="btn" onclick="..."&gt;
+  Send
+&lt;/div&gt;</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;button type="button"
+        onclick="..."&gt;
+  Send
+&lt;/button&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <button type="button" class="demo-button">Send</button>
+            <span class="aria-demo-hint">Tab to focus · Enter / Space to activate</span>
+          </div>
+        </article>
+
+        <!-- PATTERN 02 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">02</span>
+            <h4>Accessible names for icon controls</h4>
+            <p>Icon-only buttons need <code>aria-label</code> or visually-hidden text. The icon itself should be <code>aria-hidden="true"</code> — it's decoration, the label carries meaning.</p>
+            <div class="aria-enables">SR announces "Close dialog, button" instead of an unlabelled control.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;button&gt;
+  &lt;svg ... /&gt;
+&lt;/button&gt;</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;button aria-label="Close dialog"&gt;
+  &lt;svg aria-hidden="true" ... /&gt;
+&lt;/button&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <button type="button" class="demo-icon-btn" aria-label="Close dialog">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <span class="aria-demo-hint">Focus it — name is announced</span>
+          </div>
+        </article>
+
+        <!-- PATTERN 03 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">03</span>
+            <h4>Disclosure state with <code>aria-expanded</code></h4>
+            <p>Visual styling alone is invisible to AT. A collapsible panel's trigger needs <code>aria-expanded</code> reflecting its state, and <code>aria-controls</code> pointing at the panel.</p>
+            <div class="aria-enables">SR announces "Show details, button, collapsed" — users know there's a panel.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;button class="is-open"&gt;
+  Details
+&lt;/button&gt;</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;button aria-expanded="false"
+        aria-controls="p-1"&gt;
+  Details
+&lt;/button&gt;
+&lt;div id="p-1" hidden&gt;...&lt;/div&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <button type="button" class="demo-disclosure-trigger"
+                    aria-expanded="false" aria-controls="demo-disclosure-panel">
+              <svg class="demo-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              Show details
+            </button>
+            <div id="demo-disclosure-panel" class="demo-disclosure-panel" hidden>
+              <p>This panel is announced as a region. Its trigger now reads "expanded".</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PATTERN 04 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">04</span>
+            <h4>Live regions for async updates</h4>
+            <p>A toast, a save indicator, or "3 new messages" updates without focus changing. Mark its container <code>aria-live</code> so screen readers announce the change automatically.</p>
+            <div class="aria-enables">SR speaks "Saved" the moment it appears — no focus jump required.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;div class="toast"&gt;
+  Saved
+&lt;/div&gt;
+// silent for SR users</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;div role="status"
+     aria-live="polite"&gt;
+  Saved
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <button type="button" class="demo-toast-btn">Trigger save</button>
+            <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+            <span class="aria-demo-hint">Click — the status message is announced</span>
+          </div>
+        </article>
+
+        <!-- PATTERN 05 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">05</span>
+            <h4>Labels &amp; descriptions on form fields</h4>
+            <p>Every input needs a programmatically-associated label. Use <code>&lt;label for&gt;</code>. Helper copy goes in <code>aria-describedby</code>; errors set <code>aria-invalid="true"</code>.</p>
+            <div class="aria-enables">SR reads "Email, edit, We never share it" · clicking the label focuses the field.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;p&gt;Email&lt;/p&gt;
+&lt;input placeholder="Email"&gt;</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;label for="em"&gt;Email&lt;/label&gt;
+&lt;input id="em" type="email"
+       aria-describedby="em-h"&gt;
+&lt;p id="em-h"&gt;We never share it.&lt;/p&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <label for="demo-email" class="demo-form-label">Email</label>
+            <input id="demo-email" type="email" class="demo-form-input"
+                   aria-describedby="demo-email-help" placeholder="name@company.com" />
+            <p id="demo-email-help" class="demo-form-help">We never share it.</p>
+          </div>
+        </article>
+
+        <!-- PATTERN 06 -->
+        <article class="aria-row">
+          <div class="aria-row-meta">
+            <span class="aria-tag">06</span>
+            <h4>Landmarks for skim navigation</h4>
+            <p>Screen reader users jump between landmarks. <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code> are auto-landmarked — use them rather than reimplementing with ARIA roles.</p>
+            <div class="aria-enables">Jump between regions via landmark shortcuts: D in NVDA, VO+U in VoiceOver.</div>
+          </div>
+          <div class="aria-row-pair">
+            <div class="aria-code bad">
+              <span class="aria-code-label">Don't</span>
+              <pre>&lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;div class="main"&gt;...&lt;/div&gt;</pre>
+            </div>
+            <div class="aria-code good">
+              <span class="aria-code-label">Do</span>
+              <pre>&lt;nav aria-label="Primary"&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</pre>
+            </div>
+          </div>
+          <div class="aria-row-demo">
+            <span class="aria-demo-label">Live</span>
+            <div class="demo-landmarks" aria-label="Mini page diagram">
+              <div class="demo-lm demo-lm-header">header</div>
+              <div class="demo-lm demo-lm-nav">nav</div>
+              <div class="demo-lm demo-lm-main">main</div>
+              <div class="demo-lm demo-lm-aside">aside</div>
+              <div class="demo-lm demo-lm-footer">footer</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ===== PANEL: KEYBOARD ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-keyboard">
+      <header class="panel-head">
+        <h3>Everything you can do with a mouse, you must do with a keyboard</h3>
+        <p>Keyboard accessibility is the bedrock — what switch users, voice users, screen reader users, and power users all depend on. If a feature works for keyboard, it usually works for everyone else.</p>
+      </header>
+
+      <div class="kb-grid">
+        <div class="kb-card">
+          <h4>Tab order follows visual order</h4>
+          <p>Default DOM order should match what the user sees. Avoid <code>tabindex</code> values greater than 0 — they force an artificial order that breaks expectations.</p>
+          <div class="kb-rule"><code>tabindex="0"</code> · in tab order · <code>tabindex="-1"</code> · focusable by script only · <code>tabindex="1+"</code> · don't.</div>
+        </div>
+        <div class="kb-card">
+          <h4>Visible focus, always</h4>
+          <p>The focus ring is not optional. WCAG 2.4.11 (AA, 2.2) requires it visible, distinct, and at least 2 css px thick with 3:1 contrast against the adjacent surface.</p>
+          <div class="kb-rule">Use <code>:focus-visible</code> to show for keyboard, hide for mouse — never <code>outline: none</code> without a replacement.</div>
+        </div>
+        <div class="kb-card">
+          <h4>Skip links for repetitive nav</h4>
+          <p>A "Skip to main content" link is the first focusable element on the page. Hidden offscreen until focused, then revealed. Lets users bypass the same nav 20 times an hour.</p>
+          <div class="kb-rule">First in DOM · <code>href="#main"</code> · visible on <code>:focus</code>.</div>
+        </div>
+        <div class="kb-card">
+          <h4>Modal focus trap</h4>
+          <p>When a dialog opens, focus moves into it and stays there until dismissed. On close, focus returns to the trigger. Without this, keyboard users get marooned in the page background.</p>
+          <div class="kb-rule">Trap with <code>focus</code>/<code>blur</code> handlers, or use the native <code>&lt;dialog&gt;</code> which handles it.</div>
+        </div>
+        <div class="kb-card">
+          <h4>Escape closes overlays</h4>
+          <p>The Esc key dismisses dialogs, popovers, dropdowns, and tooltips. Universal expectation; never reassign it.</p>
+          <div class="kb-rule">On Esc: close the overlay, return focus to its trigger.</div>
+        </div>
+        <div class="kb-card">
+          <h4>Arrow keys for composite widgets</h4>
+          <p>Tabs, listboxes, menus, radio groups, and carousels use arrows internally; Tab moves between widgets, arrows move within. Don't trap Tab inside a tablist.</p>
+          <div class="kb-rule">Single tab stop, arrow keys move within. See WAI-ARIA Authoring Practices.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: VOICE ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-voice">
+      <header class="panel-head">
+        <h3>What voice access asks of your screen UI</h3>
+        <p>Voice control (Voice Control on iOS/macOS, Voice Access on Android, Dragon on Windows) lets users operate any interface by speaking element labels. Conversational VUIs (Alexa, Siri, in-product chat) shift the model further.</p>
+      </header>
+
+      <div class="voice-block">
+        <div class="voice-col">
+          <h3>Voice control over screen UIs</h3>
+          <p>The user says "Click Send" or "Tap Save". The system matches their words against the accessible names of visible elements. Three rules follow.</p>
+          <ol class="voice-list">
+            <li><strong>Visible labels should match accessible names.</strong> If a button shows "Save" but its <code>aria-label</code> is "Submit form", the user can't say either word reliably.</li>
+            <li><strong>Avoid duplicate names.</strong> Two buttons both labelled "Edit" creates ambiguity. Disambiguate: "Edit profile" / "Edit billing".</li>
+            <li><strong>Icon-only controls need spoken labels.</strong> An <code>aria-label="Search"</code> on a magnifying glass means "click search" works. Without it, voice users are stuck.</li>
+          </ol>
+        </div>
+        <div class="voice-col">
+          <h3>Designing for voice-first VUIs</h3>
+          <p>When voice is the primary mode, the rules shift. No glance affordance, no error pixel to point at, no way to skim.</p>
+          <ol class="voice-list">
+            <li><strong>Brevity over completeness.</strong> Working memory in audio is 6–8 seconds. Lead with the answer, not throat-clearing.</li>
+            <li><strong>Confirm destructive actions.</strong> "Did you mean: delete all messages?" — never act without read-back.</li>
+            <li><strong>Recover from error gracefully.</strong> Offer a path back, not "sorry, I didn't get that" three times.</li>
+            <li><strong>Support multimodal handoff.</strong> Voice to screen, screen to voice. Cars, kitchens, accessibility users all move between modes.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: MOTION ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-motion">
+      <header class="panel-head">
+        <h3>The interaction rules that don't fit anywhere else</h3>
+        <p>Animation, hit targets, drag gestures, and timeouts each have specific WCAG criteria — and each has a quiet population it excludes when implemented carelessly.</p>
+      </header>
+
+      <div class="motion-grid">
+        <div class="motion-card">
+          <h4>Respect <code>prefers-reduced-motion</code></h4>
+          <p>A system-level preference that disables large transitions. Up to a third of users with vestibular conditions have it enabled. The default media query, not an afterthought.</p>
+          <pre class="motion-code">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}</pre>
+        </div>
+        <div class="motion-card">
+          <h4>Target size — 24×24 minimum</h4>
+          <p>WCAG 2.5.8 (AA, 2.2). Targets smaller than 24×24 css px must have at least 24 px clear space around them. iOS HIG and Material both recommend 44×44 — usually follow them.</p>
+          <pre class="motion-code">/* Pad the tap area without inflating the visual */
+.icon-btn {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+}</pre>
+        </div>
+        <div class="motion-card">
+          <h4>Drag has an equivalent (2.5.7)</h4>
+          <p>Any drag-and-drop must have a single-pointer alternative — typically click-to-pick, click-to-place. Sortable lists need keyboard reorder buttons.</p>
+          <pre class="motion-code">// Sortable list pattern
+[ ⋮ ] Item ▲ ▼ Reorder
+↑↓ arrows move row by row
+Space lifts and drops</pre>
+        </div>
+        <div class="motion-card">
+          <h4>Three-flash threshold (2.3.1)</h4>
+          <p>Nothing on a page may flash more than 3 times per second, or it can trigger seizures in photosensitive epileptic users. Applies to video, GIFs, and CSS animations.</p>
+          <pre class="motion-code">// Safe: 1Hz pulse for a notification dot
+// Unsafe: 5Hz strobe behind a hero image
+// If unsure: keep flashes below 3/sec</pre>
+        </div>
+        <div class="motion-card">
+          <h4>No hover-only reveals</h4>
+          <p>Tooltips, hover menus, reveal-on-hover content fail for touch and keyboard alike. Show on focus too; allow hover-to-persist with delay-out.</p>
+          <pre class="motion-code">.tooltip-trigger:hover .tooltip,
+.tooltip-trigger:focus .tooltip,
+.tooltip-trigger:focus-within .tooltip {
+  display: block;
+}</pre>
+        </div>
+        <div class="motion-card">
+          <h4>Timing &amp; timeouts (2.2.1)</h4>
+          <p>If your UI uses a session timeout, users must turn it off, adjust it (to at least 10×), or extend it. Warn at least 20 seconds before expiry.</p>
+          <pre class="motion-code">// Auth flow timeout pattern
+warn at T-20s
+modal: "Stay signed in?"
+default: extend by full session
+focus moves to "Stay" button</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: HUMAN ===== -->
+    <div class="deep-panel" role="tabpanel" id="tab-human">
+      <header class="panel-head">
+        <h3>The interface load that no checker catches</h3>
+        <p>Most WCAG criteria are mechanical. Cognitive accessibility is not — it lives in copy, structure, error recovery, and the trust people place in your patterns.</p>
+      </header>
+
+      <div class="hf-grid">
+        <div class="hf-card"><span class="hf-num">01</span><h4>Plain language</h4><p>Aim for a Year-9 reading level (Flesch 60+). Short sentences. Common words. Active voice. Define jargon on first use, or don't use it.</p></div>
+        <div class="hf-card"><span class="hf-num">02</span><h4>One main task per screen</h4><p>Forms with one question per screen are completed twice as often. Wizards beat 27-field pages. Hide complexity behind progressive disclosure.</p></div>
+        <div class="hf-card"><span class="hf-num">03</span><h4>Errors are conversations</h4><p>State what went wrong, where, and how to fix it — inline, near the field, in plain language. Describe the requirement, not the user.</p></div>
+        <div class="hf-card"><span class="hf-num">04</span><h4>Consistency over novelty</h4><p>Same control in the same place. Same word for the same thing. Same shape for the same status. Don't make users relearn your nav.</p></div>
+        <div class="hf-card"><span class="hf-num">05</span><h4>Forgiving by default</h4><p>Confirm destructive actions. Allow undo. Save draft state. Preserve form input across errors. Design assuming users will err.</p></div>
+        <div class="hf-card"><span class="hf-num">06</span><h4>Time is a resource</h4><p>Some users read 3× slower; some need to pause and resume. Avoid timeouts; if needed, warn early and offer extensions.</p></div>
+        <div class="hf-card"><span class="hf-num">07</span><h4>Memorability over recall</h4><p>Show options rather than ask users to remember commands. Autocomplete over free-text. Recently-used surfaced. Remind, don't test.</p></div>
+        <div class="hf-card"><span class="hf-num">08</span><h4>Trust through predictability</h4><p>No surprise navigation on focus change. No content shifting under the cursor. No new windows without warning.</p></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section class="section" id="cheatsheet">
+    <div class="section-head">
+      <span class="section-num">07 · Quick reference</span>
+      <h2>The numbers you should know cold.</h2>
+      <p class="section-lead">For the design crit room. The numbers below are the ones lead designers cite back to engineering, product, and legal — most often.</p>
+    </div>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4>WCAG 2.x ratios</h4>
+        <ul>
+          <li><strong>Normal text AA</strong><span>4.5 : 1</span></li>
+          <li><strong>Large text AA</strong><span>3 : 1</span></li>
+          <li><strong>UI components</strong><span>3 : 1</span></li>
+          <li><strong>Normal AAA</strong><span>7 : 1</span></li>
+          <li><strong>Large AAA</strong><span>4.5 : 1</span></li>
+          <li><strong>Focus indicators 2.2</strong><span>3 : 1 + 2px</span></li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h4>APCA thresholds</h4>
+        <ul>
+          <li><strong>Body 14–17px</strong><span>Lc 90</span></li>
+          <li><strong>Content 18–23px</strong><span>Lc 75</span></li>
+          <li><strong>Headlines ≥24px</strong><span>Lc 60</span></li>
+          <li><strong>Minimum readable</strong><span>Lc 45</span></li>
+          <li><strong>Spot non-text</strong><span>Lc 30</span></li>
+          <li><strong>Decorative</strong><span>&lt; Lc 30</span></li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h4>Non-color basics</h4>
+        <ul>
+          <li><strong>Target size 2.2</strong><span>24 × 24 css px</span></li>
+          <li><strong>Target AAA</strong><span>44 × 44 css px</span></li>
+          <li><strong>Text reflow</strong><span>320 css px wide</span></li>
+          <li><strong>Text resize</strong><span>200% no loss</span></li>
+          <li><strong>Line spacing</strong><span>1.5× font</span></li>
+          <li><strong>Paragraph spacing</strong><span>2× font</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-left">
+      <h4>Built for design review, not litigation.</h4>
+      <p>This reference summarises public standards as of May 2026. Confirm legal scope with counsel.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">W3C WCAG</a>
+      <a href="https://git.apcacontrast.com/documentation/APCAeasyIntro" target="_blank" rel="noopener">APCA docs</a>
+      <a href="https://www.accessibilityassociation.org/s/certified-professional-accessibility-core-competencies" target="_blank" rel="noopener">IAAP CPACC</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============================================================
+     SCROLL-SPY NAV
+     ============================================================ -->
+<script>
+(function () {
+  const links = document.querySelectorAll('.nav-link');
+  const sections = Array.from(links)
+    .map(l => document.querySelector(l.getAttribute('href')))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(l => {
+      l.classList.toggle('is-active', l.getAttribute('href') === '#' + id);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      // pick the topmost intersecting section
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, {
+      rootMargin: '-140px 0px -55% 0px',
+      threshold: 0
+    });
+    sections.forEach(s => io.observe(s));
+  }
+
+  // also set immediately on click so it feels responsive
+  links.forEach(l => l.addEventListener('click', () => {
+    setActive(l.getAttribute('href').slice(1));
+  }));
+})();
+</script>
+
+<!-- ============================================================
+     DEEP-DIVE TABS
+     ============================================================ -->
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.deep-tab');
+  const panels = document.querySelectorAll('.deep-panel');
+
+  function activate(name) {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(p => {
+      p.classList.toggle('is-active', p.id === 'tab-' + name);
+    });
+  }
+
+  tabs.forEach(t => {
+    t.addEventListener('click', () => activate(t.dataset.tab));
+    // Arrow key navigation between tabs
+    t.addEventListener('keydown', (e) => {
+      const arr = Array.from(tabs);
+      const i = arr.indexOf(t);
+      let next = null;
+      if (e.key === 'ArrowRight') next = arr[(i + 1) % arr.length];
+      if (e.key === 'ArrowLeft')  next = arr[(i - 1 + arr.length) % arr.length];
+      if (e.key === 'Home') next = arr[0];
+      if (e.key === 'End')  next = arr[arr.length - 1];
+      if (next) { e.preventDefault(); next.focus(); activate(next.dataset.tab); }
+    });
+  });
+})();
+</script>
+
+<!-- ============================================================
+     VISION SIMULATOR
+     ============================================================ -->
+<script>
+(function () {
+  const frame = document.getElementById('vsimFrame');
+  const label = document.getElementById('vsimStageLabel');
+  const desc  = document.getElementById('vsimDesc');
+  const opts  = document.querySelectorAll('.vsim-opt');
+  if (!frame) return;
+
+  let locked = ''; // filter id of the clicked/locked option (empty = baseline)
+  let lockedDataset = null;
+
+  function apply(filterId, lbl, dsc) {
+    frame.style.filter = filterId ? `url(#${filterId})` : 'none';
+    label.textContent = lbl;
+    desc.textContent = dsc;
+  }
+
+  opts.forEach(opt => {
+    const filter = opt.dataset.filter || '';
+    const lbl = opt.dataset.label;
+    const dsc = opt.dataset.desc;
+
+    opt.addEventListener('mouseenter', () => {
+      apply(filter, lbl, dsc);
+    });
+    opt.addEventListener('mouseleave', () => {
+      // Restore the locked selection
+      const lockedOpt = document.querySelector('.vsim-opt.is-active');
+      if (lockedOpt) {
+        apply(lockedOpt.dataset.filter || '', lockedOpt.dataset.label, lockedOpt.dataset.desc);
+      }
+    });
+    opt.addEventListener('click', () => {
+      opts.forEach(o => o.classList.remove('is-active'));
+      opt.classList.add('is-active');
+      apply(filter, lbl, dsc);
+    });
+    opt.addEventListener('focus', () => {
+      apply(filter, lbl, dsc);
+    });
+  });
+})();
+</script>
+
+<!-- ============================================================
+     ARIA LIVE DEMOS
+     ============================================================ -->
+<script>
+(function () {
+  // Disclosure toggle
+  const disclosure = document.querySelector('.demo-disclosure-trigger');
+  const panel = document.getElementById('demo-disclosure-panel');
+  if (disclosure && panel) {
+    disclosure.addEventListener('click', () => {
+      const open = disclosure.getAttribute('aria-expanded') === 'true';
+      disclosure.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+      // Update the label text
+      const labelNode = disclosure.childNodes[disclosure.childNodes.length - 1];
+      if (labelNode && labelNode.nodeType === 3) {
+        labelNode.textContent = open ? ' Show details' : ' Hide details';
+      }
+    });
+  }
+
+  // Toast trigger
+  const toastBtn = document.querySelector('.demo-toast-btn');
+  const toast = document.getElementById('demoToast');
+  let toastTimer = null;
+  if (toastBtn && toast) {
+    toastBtn.addEventListener('click', () => {
+      toast.textContent = '';   // clear so SR re-announces
+      requestAnimationFrame(() => {
+        toast.textContent = '✓ Saved';
+        toast.classList.add('is-on');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-on');
+      }, 2400);
+    });
+  }
+})();
+</script>
+
+<!-- ============================================================
+     PICKER LOGIC
+     ============================================================ -->
+<script>
+(function () {
+  const textColor = document.getElementById('textColor');
+  const bgColor   = document.getElementById('bgColor');
+  const textHex   = document.getElementById('textHex');
+  const bgHex     = document.getElementById('bgHex');
+  const preview   = document.getElementById('preview');
+
+  const ratioEl       = document.getElementById('ratio');
+  const ratioVerdict  = document.getElementById('ratioVerdict');
+  const aa21          = document.getElementById('aa21');
+  const aaa22         = document.getElementById('aaa22');
+  const apcaLcEl      = document.getElementById('apcaLc');
+  const apcaVerdict   = document.getElementById('apcaVerdict');
+  const apcaBody      = document.getElementById('apcaBody');
+
+  // ---------------- WCAG luminance ----------------
+  function srgbToLin(c) {
+    const cs = c / 255;
+    return cs <= 0.03928 ? cs / 12.92 : Math.pow((cs + 0.055) / 1.055, 2.4);
+  }
+  function relativeLuminance(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return 0.2126 * srgbToLin(r) + 0.7152 * srgbToLin(g) + 0.0722 * srgbToLin(b);
+  }
+  function wcagRatio(fg, bg) {
+    const L1 = relativeLuminance(fg);
+    const L2 = relativeLuminance(bg);
+    const [hi, lo] = L1 > L2 ? [L1, L2] : [L2, L1];
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return {
+      r: parseInt(h.substring(0,2), 16),
+      g: parseInt(h.substring(2,4), 16),
+      b: parseInt(h.substring(4,6), 16)
+    };
+  }
+
+  // ---------------- APCA (simplified SAPC-08-G reference impl) ----------------
+  // Based on the public APCA-W3 algorithm. Constants per Myndex.
+  function apcaY(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    const sR = Math.pow(r / 255, 2.4);
+    const sG = Math.pow(g / 255, 2.4);
+    const sB = Math.pow(b / 255, 2.4);
+    return 0.2126729 * sR + 0.7151522 * sG + 0.0721750 * sB;
+  }
+  function apcaContrast(fgHex, bgHex) {
+    const Ytxt = apcaY(fgHex);
+    const Ybg  = apcaY(bgHex);
+
+    // Soft clamp at black
+    const SAPC_BLACK_THRESHOLD = 0.022;
+    const SAPC_BLACK_CLAMP = 1.414;
+    const clamp = y => y < SAPC_BLACK_THRESHOLD
+      ? y + Math.pow(SAPC_BLACK_THRESHOLD - y, SAPC_BLACK_CLAMP)
+      : y;
+    const Ytx = clamp(Ytxt);
+    const Yb  = clamp(Ybg);
+
+    let SAPC;
+    if (Yb > Ytx) {
+      // dark text on light bg
+      SAPC = (Math.pow(Yb, 0.56) - Math.pow(Ytx, 0.57)) * 1.14;
+    } else {
+      // light text on dark bg
+      SAPC = (Math.pow(Yb, 0.65) - Math.pow(Ytx, 0.62)) * 1.14;
+    }
+
+    // Scale to Lc and offset
+    let Lc;
+    if (Math.abs(SAPC) < 0.1) Lc = 0;
+    else if (SAPC > 0) Lc = (SAPC - 0.027) * 100;
+    else Lc = (SAPC + 0.027) * 100;
+
+    return Lc;
+  }
+
+  // ---------------- Verdict helpers ----------------
+  function verdict(pass) {
+    return pass
+      ? '<span class="verdict pass">Pass</span>'
+      : '<span class="verdict fail">Fail</span>';
+  }
+  function verdictWarn(state) {
+    if (state === 'pass') return '<span class="verdict pass">Pass</span>';
+    if (state === 'warn') return '<span class="verdict warn">Borderline</span>';
+    return '<span class="verdict fail">Fail</span>';
+  }
+
+  // ---------------- Update ----------------
+  function isValidHex(h) {
+    return /^#?[0-9a-fA-F]{6}$/.test(h);
+  }
+  function normalizeHex(h) {
+    return ('#' + h.replace('#', '')).toUpperCase();
+  }
+
+  function update() {
+    const fg = normalizeHex(textColor.value);
+    const bg = normalizeHex(bgColor.value);
+
+    textHex.value = fg;
+    bgHex.value = bg;
+
+    preview.style.background = bg;
+    preview.style.color = fg;
+
+    const r = wcagRatio(fg, bg);
+    const lc = apcaContrast(fg, bg);
+
+    ratioEl.textContent = r.toFixed(2) + ' : 1';
+    apcaLcEl.textContent = 'Lc ' + lc.toFixed(0);
+
+    // WCAG verdicts
+    aa21.innerHTML  = verdict(r >= 4.5);
+    aaa22.innerHTML = verdict(r >= 7.0);
+    ratioVerdict.innerHTML = verdict(r >= 3.0);
+
+    // APCA verdicts
+    const absLc = Math.abs(lc);
+    apcaBody.innerHTML    = verdict(absLc >= 90);
+    let apcaState = 'fail';
+    if (absLc >= 90) apcaState = 'pass';
+    else if (absLc >= 60) apcaState = 'warn';
+    apcaVerdict.innerHTML = verdictWarn(apcaState);
+  }
+
+  // ---------------- Wire up ----------------
+  textColor.addEventListener('input', update);
+  bgColor.addEventListener('input', update);
+
+  function syncFromHex(input, picker) {
+    input.addEventListener('change', () => {
+      let v = input.value.trim();
+      if (!v.startsWith('#')) v = '#' + v;
+      if (isValidHex(v)) {
+        picker.value = v;
+        update();
+      } else {
+        input.value = picker.value.toUpperCase();
+      }
+    });
+  }
+  syncFromHex(textHex, textColor);
+  syncFromHex(bgHex, bgColor);
+
+  update();
+})();
+</script>
+
+</body>
+</html>
